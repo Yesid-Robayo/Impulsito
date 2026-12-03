@@ -75,6 +75,17 @@ class HelpScreenTest {
     }
 
     @Test
+    fun theDiscordBannerSitsBeforeSupportAndJoinsTheCommunity() {
+        show(HelpUiState(list = browse()))
+
+        compose.onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText(text(R.string.community_join_title)))
+        compose.onNodeWithText(text(R.string.community_join_title)).performClick()
+
+        assertEquals(listOf<HelpAction>(HelpAction.JoinCommunity), actions)
+    }
+
+    @Test
     fun aSearchWithoutResultsOffersEveryArticle() {
         show(HelpUiState(query = "zzz", list = HelpList.Search(emptyList())))
 

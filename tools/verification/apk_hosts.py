@@ -79,12 +79,13 @@ APK_URL_TEMPLATE_KEY = "update_apk_url_template"
 APK_FILE_HOSTS = ("release-assets.githubusercontent.com", "objects.githubusercontent.com")
 
 # Lo que abre otra app solo al tocarlo, según la tabla de destinos de la guía de pruebas: la guía de la
-# cuenta de la nube y la de borrado, en la ayuda y en Ajustes, y la guía de ayuda. Las páginas públicas de
-# la app viven en el mismo host del aviso de versión, que se agrega solo.
+# cuenta de la nube y la de borrado, en la ayuda y en Ajustes, la guía de ayuda y la invitación al servidor
+# de Discord. Las páginas públicas de la app viven en el mismo host del aviso de versión, que se agrega solo.
 LINK_HOSTS = (
     ("support.google.com", "Guía de la cuenta de la nube: el navegador la abre al tocar el enlace"),
     ("myaccount.google.com", "Guía de la cuenta de la nube: el navegador la abre al tocar el enlace"),
     ("www.google.com", "Guía de ayuda: el navegador la abre al tocar el enlace"),
+    ("discord.gg", "Invitación al servidor de Discord: el navegador la abre al tocar el cartel; la app no manda nada"),
 )
 
 # Exclusiones: (patrón de host, patrón de archivo dentro del APK, razón). El patrón de host admite `*.` al

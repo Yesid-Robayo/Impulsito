@@ -26,6 +26,7 @@ import io.github.yesidrobayo.shopledger.lock.LocalDeviceAuthenticator
 import io.github.yesidrobayo.shopledger.ui.backup.BackupAction
 import io.github.yesidrobayo.shopledger.ui.backup.RestoreUi
 import io.github.yesidrobayo.shopledger.ui.backup.restartForRestore
+import io.github.yesidrobayo.shopledger.ui.community.reportOnDiscord
 import io.github.yesidrobayo.shopledger.ui.components.AppBottomSheet
 import io.github.yesidrobayo.shopledger.ui.components.LanguagePicker
 import io.github.yesidrobayo.shopledger.ui.i18n.LanguageSettingsAction
@@ -171,6 +172,15 @@ fun RescueRoute(cause: RescueReason) {
             }
         },
         crashLog = crashLog,
+        onReport = {
+            reportOnDiscord(
+                context,
+                supportLabel,
+                supportText(support) { label, value ->
+                    labels.getString(R.string.support_line, label, value)
+                },
+            )
+        },
         languageSheet = {
             RescueLanguageSheet(onDismiss = { viewModel.onAction(RescueAction.CloseLanguage) })
         },

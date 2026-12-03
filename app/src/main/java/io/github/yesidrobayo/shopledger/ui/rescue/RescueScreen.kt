@@ -75,6 +75,8 @@ data class SupportLine(val label: String, val value: String)
  * @param languageSheet el selector de idioma, que no lee la base.
  * @param crashLog el registro local de fallos, en modo seguro, o nulo. Se muestra entero antes de
  *   ofrecer compartirlo.
+ * @param onReport `Reportar en Discord` en la hoja de soporte: copia la información y abre el
+ *   servidor; `false` si ninguna app abrió el enlace. `null`, sin el cartel.
  */
 @Composable
 fun RescueScreen(
@@ -83,6 +85,7 @@ fun RescueScreen(
     onAction: (RescueAction) -> Unit,
     languageSheet: @Composable () -> Unit = {},
     crashLog: String? = null,
+    onReport: (() -> Boolean)? = null,
 ) {
     val restore: (BackupAction) -> Unit = { onAction(RescueAction.Restore(it)) }
     Surface(
@@ -125,7 +128,7 @@ fun RescueScreen(
         }
     }
     if (uiState.copiesOpen) CopiesSheet(uiState, onAction)
-    if (uiState.supportOpen) SupportSheet(support, crashLog, onAction)
+    if (uiState.supportOpen) SupportSheet(support, crashLog, onAction, onReport)
     if (uiState.languageOpen) languageSheet()
     if (uiState.sharing) {
         ConfirmDialog(
@@ -392,11 +395,13 @@ private fun SupportSheet(
     lines: List<SupportLine>,
     crashLog: String?,
     onAction: (RescueAction) -> Unit,
+    onReport: (() -> Boolean)?,
 ) {
     SupportInfoSheet(
         lines = lines,
         onCopy = { onAction(RescueAction.CopySupport) },
         onDismiss = { onAction(RescueAction.CloseSupport) },
+        onReport = onReport,
     ) {
         if (!crashLog.isNullOrEmpty()) CrashLog(crashLog, onAction)
     }

@@ -48,12 +48,15 @@ import io.github.yesidrobayo.shopledger.navigation.AppNavKey
 import io.github.yesidrobayo.shopledger.navigation.LocalAppMessages
 import io.github.yesidrobayo.shopledger.navigation.ScreenModel
 import io.github.yesidrobayo.shopledger.navigation.rememberAppViewModel
+import io.github.yesidrobayo.shopledger.ui.community.openCommunity
+import io.github.yesidrobayo.shopledger.ui.community.reportOnDiscord
 import io.github.yesidrobayo.shopledger.ui.components.AppSnackbarVisuals
 import io.github.yesidrobayo.shopledger.ui.components.SnackbarVariant
 import io.github.yesidrobayo.shopledger.ui.format.LocalAppFormats
 import io.github.yesidrobayo.shopledger.ui.permission.LocalNotificationPermission
 import io.github.yesidrobayo.shopledger.ui.permission.NotificationPermissionPrompt
 import io.github.yesidrobayo.shopledger.ui.phrase.VoiceInputSetting
+import io.github.yesidrobayo.shopledger.ui.privacy.LinkOutcome
 import io.github.yesidrobayo.shopledger.ui.rescue.SupportFacts
 import io.github.yesidrobayo.shopledger.ui.rescue.SupportLine
 import io.github.yesidrobayo.shopledger.ui.rescue.appVersionOf
@@ -170,6 +173,8 @@ fun SettingsEntryRoute(onOpen: (AppNavKey) -> Unit, onBack: () -> Unit) {
     val version by produceState<String?>(null) { value = withContext(io) { appVersionOf(context) } }
     val policy = LocalPolicyPrompt.current
     val privacyUrl = stringResource(R.string.legal_privacy_url)
+    val communityMessages = LocalAppMessages.current
+    val noBrowser = stringResource(R.string.transparency_no_browser)
     val links =
         SettingsLinks(
             onOpen = onOpen,
@@ -179,6 +184,11 @@ fun SettingsEntryRoute(onOpen: (AppNavKey) -> Unit, onBack: () -> Unit) {
             onOpenPrivacy = {
                 if (privacyUrl.isBlank() || !openInBrowser(context, privacyUrl)) {
                     policy.openTerms()
+                }
+            },
+            onJoinCommunity = {
+                if (openCommunity(context) != LinkOutcome.OPENED) {
+                    communityMessages.show(AppSnackbarVisuals(noBrowser, SnackbarVariant.INFO))
                 }
             },
         )
@@ -311,15 +321,13 @@ fun SettingsEntryRoute(onOpen: (AppNavKey) -> Unit, onBack: () -> Unit) {
     }
     val supportLabel = stringResource(R.string.settings_support)
     val labels = LocalResources.current
-    val copySupport: () -> Unit = {
-        copyToClipboard(
-            context,
-            supportLabel,
-            supportText(support) { label, value ->
-                labels.getString(R.string.support_line, label, value)
-            },
-        )
+    val supportCopy = {
+        supportText(support) { label, value ->
+            labels.getString(R.string.support_line, label, value)
+        }
     }
+    val copySupport: () -> Unit = { copyToClipboard(context, supportLabel, supportCopy()) }
+    val reportSupport: () -> Boolean = { reportOnDiscord(context, supportLabel, supportCopy()) }
     when (model) {
         ScreenModel.Opening, ScreenModel.Unavailable ->
             SettingsEntryScreen(
@@ -331,6 +339,7 @@ fun SettingsEntryRoute(onOpen: (AppNavKey) -> Unit, onBack: () -> Unit) {
                 readLicense = readLicense,
                 support = support,
                 onCopySupport = copySupport,
+                onReportOnDiscord = reportSupport,
             )
 
         is ScreenModel.Ready -> {
@@ -397,6 +406,7 @@ fun SettingsEntryRoute(onOpen: (AppNavKey) -> Unit, onBack: () -> Unit) {
                 onRetryPalette = { failedPalette?.let(choosePalette) },
                 support = support,
                 onCopySupport = copySupport,
+                onReportOnDiscord = reportSupport,
                 readFailed = uiState.readFailed || overview?.readFailed == true,
                 onRetryRead = {
                     viewModel.onRetry()

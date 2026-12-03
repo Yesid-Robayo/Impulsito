@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- El cartel del servidor de Discord: unirse a la comunidad o reportar un fallo. Textos de la guía de redacción. -->
+    <string name="community_join_title">Join the Discord</string>
+    <string name="community_join_summary">Help, bug reports and a heads-up for every new version</string>
+    <string name="community_report_title">Report on Discord</string>
+    <string name="community_report_summary">Copies the support information and opens the server</string>
+    <!-- La invitación permanente al servidor. La abre el navegador solo cuando la persona toca el cartel. -->
+    <string name="community_invite_url" translatable="false">https://discord.gg/xAa9xr9P8h</string>
+</resources>

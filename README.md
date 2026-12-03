@@ -10,6 +10,7 @@ respaldo en la nube que tú elijas.**
 ![Idiomas](https://img.shields.io/badge/idiomas-español%20%7C%20english%20%7C%20português-7ddc8f)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-apoya%20el%20proyecto-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/yesidrobayo)
+[![Discord](https://img.shields.io/badge/Discord-%C3%BAnete%20al%20servidor-5865F2?logo=discord&logoColor=white)](https://discord.gg/xAa9xr9P8h)
 
 **Español** · [English](README.en.md) · [Cambios por versión](CHANGELOG.md)
 
@@ -20,8 +21,8 @@ respaldo en la nube que tú elijas.**
 
 > [!WARNING]
 > **Gratis y de código abierto, sin garantía.** Impulsito lo hace una sola persona y se ofrece tal cual. Puede tener errores, y nada
-> reemplaza tener tus copias al día. Si tienes algún problema, abre un [*issue*](https://github.com/Yesid-Robayo/Impulsito/issues) y
-> trato de ayudarte.
+> reemplaza tener tus copias al día. Si tienes algún problema, cuéntalo en el [servidor de Discord](https://discord.gg/xAa9xr9P8h), en inglés, y trato de
+> ayudarte.
 
 > [!IMPORTANT]
 > **Impulsito no es un programa de contabilidad.** No emite facturas ni documentos tributarios, no está certificado por ninguna
@@ -46,6 +47,7 @@ app está en español, inglés y portugués.
 - [Desarrollo](#-desarrollo)
 - [Reportes](#-reportes)
 - [Créditos](#-créditos)
+- [Comunidad](#-comunidad)
 - [Apoya el proyecto](#-apoya-el-proyecto)
 - [Licencia](#-licencia)
 
@@ -233,17 +235,33 @@ En Linux o macOS, usa `./gradlew` en lugar de `.\gradlew.bat`.
 ## 🐞 Reportes
 
 - **No se aceptan *pull requests*** (se cierran automáticamente). El código solo lo cambia quien mantiene la app.
-- **Los *issues* son para errores, dudas e ideas.** Mira [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Los errores se reportan en [Discord](https://discord.gg/xAa9xr9P8h),** en el canal `#bug-reports`, con su formulario: el botón **Report a bug** o `/bug`.
+  En la app, **Reportar en Discord**, dentro de **Información para soporte** (en Ajustes o en Ayuda), copia la versión, el teléfono y
+  el último código de error, sin datos del negocio, para pegarlos en el formulario.
+- **Las dudas van a `#apps-help`,** en el mismo servidor. Las ideas pueden ir ahí o en un *issue*. Mira [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Nunca adjuntes copias, bases, archivos CSV ni capturas con datos reales** de un negocio o de sus clientes. Usa datos inventados.
-- **Un problema de seguridad no va en un *issue*:** avísalo en privado, como explica [SECURITY.md](SECURITY.md).
-- Lo hace una sola persona: no hay compromiso de soporte, y los *issues* se responden cuando hay tiempo.
+- **Un problema de seguridad no va en Discord ni en un *issue*:** avísalo en privado, como explica [SECURITY.md](SECURITY.md).
+- Lo hace una sola persona: no hay compromiso de soporte, y los reportes se responden cuando hay tiempo.
 
 ## 🙏 Créditos
 
 - Las bibliotecas de [Tecnología](#-tecnología), las fuentes **Figtree** y **Noto Sans** y los iconos **Material Symbols**. Sus
   licencias están en [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) y en la app, en **Licencias**.
-- **Impulsito es un proyecto independiente,** sin relación con Google, Koofr ni ninguna otra empresa, ni respaldado por ellas. Sus
-  nombres solo indican con qué servicios funciona, y pertenecen a sus dueños.
+- **Impulsito es un proyecto independiente,** sin relación con Google, Koofr, Discord ni ninguna otra empresa, ni respaldado por
+  ellas. Sus nombres solo indican con qué servicios funciona o dónde está su comunidad, y pertenecen a sus dueños.
+
+---
+
+## 💬 Comunidad
+
+Impulsito tiene un **[servidor de Discord](https://discord.gg/xAa9xr9P8h)**. El servidor está **en inglés**, aunque puedes escribir en el idioma que te sea más
+fácil.
+
+- **Pedir ayuda** en `#apps-help`.
+- **Reportar un fallo** en `#bug-reports`, con el formulario: eliges la app y pegas la información para soporte.
+- **Enterarte de cada versión nueva** apenas sale.
+
+La app no manda nada a Discord: el cartel de **Ajustes** y de **Ayuda** solo abre la invitación en el navegador.
 
 ---
 

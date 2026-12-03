@@ -5,8 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Gracias por avisar. Si es un problema de seguridad, **no** lo pongas aquí: mira SECURITY.md.
-        Thanks for reporting. Security problems go through SECURITY.md, not here.
+        Gracias por avisar. **Los fallos se reportan en [Discord](https://discord.gg/xAa9xr9P8h)**, en `#bug-reports`, con su formulario: ahí se responden
+        antes. Si es un problema de seguridad, **no** lo pongas aquí: mira SECURITY.md.
+        Thanks for reporting. **Bugs are reported on [Discord](https://discord.gg/xAa9xr9P8h)**, in `#bug-reports`, with its form: they get an answer
+        sooner there. Security problems go through SECURITY.md, not here.
 
         > [!CAUTION]
         > **Este issue es público. Nunca adjuntes copias (`.db.gz`, `.slbk`), bases, archivos CSV o de hoja de cálculo, ni capturas con datos reales** de un negocio o de sus clientes, ni tu contraseña de WebDAV o tu código de recuperación. Si una captura ayuda, tómala con la demostración (**Ver con datos de ejemplo**) o con datos inventados.

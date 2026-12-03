@@ -91,6 +91,9 @@ sealed interface HelpAction {
 
     data object ShowSupport : HelpAction
 
+    /** El cartel de Discord: abre la invitación al servidor en el navegador. */
+    data object JoinCommunity : HelpAction
+
     data object Back : HelpAction
 }
 
@@ -172,6 +175,7 @@ class HelpViewModel(
             is HelpAction.Open,
             is HelpAction.OpenTarget,
             HelpAction.ShowSupport,
+            HelpAction.JoinCommunity,
             HelpAction.Back,
             -> Unit
         }

@@ -36,6 +36,8 @@ import io.github.yesidrobayo.shopledger.ui.backup.backupBannerLook
 import io.github.yesidrobayo.shopledger.ui.backup.backupChipLook
 import io.github.yesidrobayo.shopledger.ui.backup.invariantBody
 import io.github.yesidrobayo.shopledger.ui.backup.needsBanner
+import io.github.yesidrobayo.shopledger.ui.community.DiscordBanner
+import io.github.yesidrobayo.shopledger.ui.community.DiscordBannerKind
 import io.github.yesidrobayo.shopledger.ui.components.AppTopBar
 import io.github.yesidrobayo.shopledger.ui.components.BackupStatusBanner
 import io.github.yesidrobayo.shopledger.ui.components.BackupStatusChip
@@ -64,6 +66,7 @@ data class SettingsLinks(
     val onReviewPolicy: () -> Unit = {},
     val onOpenTerms: () -> Unit = {},
     val onOpenPrivacy: () -> Unit = {},
+    val onJoinCommunity: () -> Unit = {},
 )
 
 /** Las hojas de `Ayuda y acerca de` que se abren dentro de Ajustes. */
@@ -105,6 +108,8 @@ enum class AboutSheet { LICENSES, DELETE_GUIDE, SUPPORT }
  * @param onRetryPalette vuelve a elegir la paleta que no se guardó.
  * @param support las líneas de `Información para soporte`, sin datos del negocio.
  * @param onCopySupport copia esas líneas al portapapeles.
+ * @param onReportOnDiscord `Reportar en Discord`: copia esas líneas y abre el servidor; `false` si
+ *   ninguna app abrió el enlace.
  * @param dailySummary `Resumen diario`, en `Avisos`, con su propio estado.
  * @param voiceInput `Escuchar al tocar Decir`, al final de `Ventas y cobro`, con su
  *   propio estado. No aparece si el teléfono no tiene un servicio de voz.
@@ -138,6 +143,7 @@ fun SettingsEntryScreen(
     onRetryPalette: () -> Unit = {},
     support: List<SupportLine> = emptyList(),
     onCopySupport: () -> Unit = {},
+    onReportOnDiscord: (() -> Boolean)? = null,
     readFailed: Boolean = false,
     onRetryRead: () -> Unit = {},
     dailySummary: @Composable () -> Unit = {},
@@ -331,7 +337,12 @@ fun SettingsEntryScreen(
         AboutSheet.DELETE_GUIDE -> DeleteGuideSheet(onDismiss = { aboutSheet = null })
 
         AboutSheet.SUPPORT ->
-            SupportInfoSheet(support, onCopy = onCopySupport, onDismiss = { aboutSheet = null })
+            SupportInfoSheet(
+                support,
+                onCopy = onCopySupport,
+                onDismiss = { aboutSheet = null },
+                onReport = onReportOnDiscord,
+            )
 
         null -> Unit
     }
@@ -506,8 +517,9 @@ private fun SalesGroup(
 }
 
 /**
- * `Ayuda y acerca de`: el nombre con su versión y compilación, el aviso de que no reemplaza la
- * contabilidad ni emite facturas, las licencias, los términos y la política de privacidad.
+ * `Ayuda y acerca de`: la ayuda, el cartel de la comunidad en Discord, el nombre con su versión y
+ * compilación, el aviso de que no reemplaza la contabilidad ni emite facturas, las licencias, los
+ * términos y la política de privacidad.
  */
 @Composable
 private fun AboutGroup(
@@ -522,6 +534,12 @@ private fun AboutGroup(
     SettingsRow(
         title = stringResource(R.string.help_title),
         action = SettingsRowAction.Navigation { links.onOpen(AppNavKey.Help()) },
+    )
+    // Después de la ayuda, donde preguntar lo que la ayuda no responde y reportar un fallo.
+    DiscordBanner(
+        DiscordBannerKind.JOIN,
+        links.onJoinCommunity,
+        Modifier.padding(horizontal = AppTheme.spacing.s16, vertical = AppTheme.spacing.s8),
     )
     SettingsRow(
         title = stringResource(R.string.support_field_version, app),

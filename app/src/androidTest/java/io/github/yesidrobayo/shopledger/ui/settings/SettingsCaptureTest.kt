@@ -170,6 +170,7 @@ class SettingsCaptureTest {
                             deviceLockMissing = true,
                             version = "1.0.0 (7)",
                             support = supportLines,
+                            onReportOnDiscord = { true },
                             usage = UsageSettingsUiState(
                                 stockAlerts = true,
                                 theme = ThemeMode.SYSTEM,

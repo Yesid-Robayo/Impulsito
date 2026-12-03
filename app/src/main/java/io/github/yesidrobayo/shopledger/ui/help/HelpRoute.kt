@@ -22,9 +22,15 @@ import io.github.yesidrobayo.shopledger.domain.usecase.backup.ObserveBackupOverv
 import io.github.yesidrobayo.shopledger.domain.usecase.region.BusinessCalendarSource
 import io.github.yesidrobayo.shopledger.navigation.AppNavKey
 import io.github.yesidrobayo.shopledger.navigation.AppNavigator
+import io.github.yesidrobayo.shopledger.navigation.LocalAppMessages
 import io.github.yesidrobayo.shopledger.navigation.ScreenModel
 import io.github.yesidrobayo.shopledger.navigation.rememberAppViewModel
+import io.github.yesidrobayo.shopledger.ui.community.openCommunity
+import io.github.yesidrobayo.shopledger.ui.community.reportOnDiscord
+import io.github.yesidrobayo.shopledger.ui.components.AppSnackbarVisuals
+import io.github.yesidrobayo.shopledger.ui.components.SnackbarVariant
 import io.github.yesidrobayo.shopledger.ui.format.LocalAppFormats
+import io.github.yesidrobayo.shopledger.ui.privacy.LinkOutcome
 import io.github.yesidrobayo.shopledger.ui.rescue.SupportFacts
 import io.github.yesidrobayo.shopledger.ui.rescue.SupportInfoSheet
 import io.github.yesidrobayo.shopledger.ui.rescue.SupportLine
@@ -73,6 +79,8 @@ fun HelpRoute(key: AppNavKey.Help, navigator: AppNavigator) {
         )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var supportOpen by rememberSaveable { mutableStateOf(false) }
+    val messages = LocalAppMessages.current
+    val noBrowser = stringResource(R.string.transparency_no_browser)
     HelpScreen(uiState, titles, onAction = { action ->
         when (action) {
             HelpAction.Back -> navigator.back()
@@ -83,6 +91,11 @@ fun HelpRoute(key: AppNavKey.Help, navigator: AppNavigator) {
             is HelpAction.OpenTarget -> navigator.open(action.target.key)
 
             HelpAction.ShowSupport -> supportOpen = true
+
+            HelpAction.JoinCommunity ->
+                if (openCommunity(context) != LinkOutcome.OPENED) {
+                    messages.show(AppSnackbarVisuals(noBrowser, SnackbarVariant.INFO))
+                }
 
             is HelpAction.Search,
             HelpAction.ClearSearch,
@@ -135,18 +148,14 @@ private fun SupportSheet(onDismiss: () -> Unit) {
     }
     val label = stringResource(R.string.settings_support)
     val labels = LocalResources.current
+    val text = {
+        supportText(lines) { name, value -> labels.getString(R.string.support_line, name, value) }
+    }
     SupportInfoSheet(
         lines,
-        onCopy = {
-            copyToClipboard(
-                context,
-                label,
-                supportText(lines) { name, value ->
-                    labels.getString(R.string.support_line, name, value)
-                },
-            )
-        },
+        onCopy = { copyToClipboard(context, label, text()) },
         onDismiss = onDismiss,
+        onReport = { reportOnDiscord(context, label, text()) },
     )
 }
 

@@ -27,6 +27,18 @@ Material Symbols                   Apache-2.0
                                    https://github.com/google/material-design-icons
 
 
+Marcas / Trademarks
+-------------------
+
+Logo de Discord / Discord logo     Símbolo blanco oficial, sin cambios / official white
+                                   symbol, unmodified
+                                   https://discord.com/branding
+  El logo de Discord es una marca de Discord Inc., usada solo para enlazar al servidor
+  de Discord del proyecto, según las normas de marca de Discord.
+  The Discord logo is a trademark of Discord Inc., used only to link to the project's
+  Discord server, following Discord's brand guidelines.
+
+
 AndroidX (Google)
 -----------------
 

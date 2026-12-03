@@ -29,6 +29,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.yesidrobayo.shopledger.R
+import io.github.yesidrobayo.shopledger.ui.community.DiscordBanner
+import io.github.yesidrobayo.shopledger.ui.community.DiscordBannerKind
 import io.github.yesidrobayo.shopledger.ui.components.ActionVariant
 import io.github.yesidrobayo.shopledger.ui.components.AppTopBar
 import io.github.yesidrobayo.shopledger.ui.components.DelayedSkeleton
@@ -169,6 +171,17 @@ private fun ArticleList(
 
                     is HelpList.Search ->
                         searchResults(list, uiState.query, titles, selected, onOpen, onAction)
+                }
+                // La comunidad, antes del soporte: ahí se pregunta y se reportan los fallos.
+                item(key = COMMUNITY_KEY) {
+                    DiscordBanner(
+                        DiscordBannerKind.JOIN,
+                        { onAction(HelpAction.JoinCommunity) },
+                        Modifier.padding(
+                            horizontal = AppTheme.spacing.s16,
+                            vertical = AppTheme.spacing.s8,
+                        ),
+                    )
                 }
                 item(key = SUPPORT_KEY) {
                     SettingsRow(
@@ -365,6 +378,7 @@ private val EXPANDED_WIDTH = 840.dp
 private const val SKELETON_TITLE_WIDTH = 0.6f
 private const val SKELETON_LINES = 5
 private const val SUPPORT_KEY = "support"
+private const val COMMUNITY_KEY = "community"
 private const val FOR_SCREEN_KEY = "for-screen"
 private const val EMPTY_SEARCH_KEY = "search-empty"
 

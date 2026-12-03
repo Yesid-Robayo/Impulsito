@@ -10,6 +10,7 @@ backed up to the cloud you choose.**
 ![Languages](https://img.shields.io/badge/languages-español%20%7C%20english%20%7C%20português-7ddc8f)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20the%20project-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/yesidrobayo)
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/xAa9xr9P8h)
 
 [Español](README.md) · **English** · [Changelog](CHANGELOG.en.md)
 
@@ -20,8 +21,7 @@ backed up to the cloud you choose.**
 
 > [!WARNING]
 > **Free and open source, no warranty.** Impulsito is made by one person and offered as is. It may have bugs, and nothing replaces
-> keeping your backups in order. If you have any problem, open an [issue](https://github.com/Yesid-Robayo/Impulsito/issues) and
-> I'll try to help.
+> keeping your backups in order. If you have any problem, tell me on the [Discord server](https://discord.gg/xAa9xr9P8h) and I'll try to help.
 
 > [!IMPORTANT]
 > **Impulsito is not accounting software.** It doesn't issue invoices or tax documents, it isn't certified by any authority and it
@@ -47,6 +47,7 @@ payment methods. The app is in Spanish, English and Portuguese.
 - [Development](#-development)
 - [Reports](#-reports)
 - [Credits](#-credits)
+- [Community](#-community)
 - [Support the project](#-support-the-project)
 - [License](#-license)
 
@@ -232,17 +233,32 @@ On Linux or macOS, use `./gradlew` instead of `.\gradlew.bat`.
 ## 🐞 Reports
 
 - **Pull requests are not accepted** (they are closed automatically). The code is changed only by whoever maintains the app.
-- **Issues are for bugs, questions and ideas.** See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Bugs are reported on [Discord](https://discord.gg/xAa9xr9P8h),** in the `#bug-reports` channel, with its form: the **Report a bug** button or `/bug`.
+  In the app, **Report on Discord**, inside **Support information** (in Settings or Help), copies the version, the phone and the last
+  error code, with no business data, so you can paste them into the form.
+- **Questions go to `#apps-help`,** on the same server. Ideas can go there or in an issue. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Never attach backups, databases, CSV files or screenshots with real data** from a business or its customers. Use made-up data.
-- **A security problem doesn't go in an issue:** report it privately, as [SECURITY.md](SECURITY.md) explains.
-- It's made by one person: there's no support commitment, and issues get an answer when there's time.
+- **A security problem doesn't go on Discord or in an issue:** report it privately, as [SECURITY.md](SECURITY.md) explains.
+- It's made by one person: there's no support commitment, and reports get an answer when there's time.
 
 ## 🙏 Credits
 
 - The libraries listed in [Technology](#-technology), the **Figtree** and **Noto Sans** fonts and the **Material Symbols** icons.
   Their licenses are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) and in the app, under **Licenses**.
-- **Impulsito is an independent project,** not affiliated with or endorsed by Google, Koofr or any other company. Their names only say
-  which services it works with, and belong to their owners.
+- **Impulsito is an independent project,** not affiliated with or endorsed by Google, Koofr, Discord or any other company. Their names
+  only say which services it works with or where its community is, and belong to their owners.
+
+---
+
+## 💬 Community
+
+Impulsito has a **[Discord server](https://discord.gg/xAa9xr9P8h)**, in English.
+
+- **Ask for help** in `#apps-help`.
+- **Report a bug** in `#bug-reports`, with the form: pick the app and paste the support information.
+- **Hear about every new version** as soon as it's out.
+
+The app sends nothing to Discord: the banner in **Settings** and **Help** only opens the invite in your browser.
 
 ---
 
