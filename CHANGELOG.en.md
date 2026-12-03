@@ -8,6 +8,20 @@ and versions follow [Semantic Versioning](https://semver.org/). Published versio
 
 When a new version is published, it's added at the top with the same content as its release notes.
 
+## [1.1.0] - 2026-12-02
+
+### Added
+
+- **Discord community:** in **Settings**, **Help and about**, and at the end of **Help**, a banner opens the project's Discord server in
+  the browser, to ask for help, report a bug and hear about every new version. The server is in English.
+- **Report on Discord:** at the top of **Support information**, it copies that information, with no business data, and opens the server
+  so you can paste it into the `#bug-reports` form.
+
+### Changed
+
+- **Bugs are reported on Discord,** and questions go to `#apps-help`. Ideas can still come in through an issue, and a security problem
+  still goes through the private report. The app sends nothing to Discord: it only opens the invite when the banner is tapped.
+
 ## [1.0.9] - 2026-11-18
 
 ### Fixed

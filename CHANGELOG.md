@@ -8,6 +8,20 @@ Las versiones publicadas tienen su APK, sus notas y su SHA-256 en [Releases](htt
 
 Cuando sale una versión nueva, se añade arriba con el mismo contenido que sus notas.
 
+## [1.1.0] - 2026-12-02
+
+### Agregado
+
+- **Comunidad en Discord:** en **Ajustes**, **Ayuda y acerca de**, y al final de **Ayuda**, un cartel abre el servidor de Discord del
+  proyecto en el navegador, para pedir ayuda, reportar un fallo y enterarse de cada versión nueva. El servidor está en inglés.
+- **Reportar en Discord:** arriba de **Información para soporte**, copia esa información, sin datos del negocio, y abre el servidor para
+  pegarla en el formulario de `#bug-reports`.
+
+### Cambiado
+
+- **Los fallos se reportan en Discord,** y las dudas van a `#apps-help`. Las ideas pueden seguir llegando por un *issue*, y un problema
+  de seguridad sigue yendo por el reporte privado. La app no manda nada a Discord: solo abre la invitación al tocar el cartel.
+
 ## [1.0.9] - 2026-11-18
 
 ### Corregido

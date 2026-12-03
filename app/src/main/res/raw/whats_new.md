@@ -1,5 +1,9 @@
 What each version of {app} brought, newest first.
 
+## 1.1.0
+
+- **Discord community:** **Settings** and **Help** have a banner that opens the {app} Discord server, in English, to ask for help, report a bug and hear about every new version. **Report on Discord**, in **Support information**, copies that information, with no business data, and opens the server so it can be pasted into the bug form. {app} sends nothing to Discord.
+
 ## 1.0.9
 
 - **Sentences better understood in English and Portuguese:** whoever buys in the third person is a customer, the word supplier says who got paid, setting the stock is a count, and a wholesale price doesn't change the list price. Where it used to guess wrong, it now gets it right or asks.

@@ -1,5 +1,9 @@
 O que cada versão do {app} trouxe, da mais nova para a mais antiga.
 
+## 1.1.0
+
+- **Comunidade no Discord:** **Configurações** e **Ajuda** têm um cartaz que abre o servidor do {app} no Discord, em inglês, para pedir ajuda, relatar uma falha e saber de cada versão nova. **Relatar no Discord**, em **Informações para suporte**, copia essas informações, sem dados do negócio, e abre o servidor para colá-las no formulário de falhas. O {app} não envia nada ao Discord.
+
 ## 1.0.9
 
 - **Frases mais bem entendidas em inglês e português:** quem compra na terceira pessoa é um cliente, a palavra fornecedor diz a quem se pagou, definir o estoque é uma contagem e um preço de atacado não muda o preço de lista. Onde antes adivinhava errado, agora acerta ou pergunta.
